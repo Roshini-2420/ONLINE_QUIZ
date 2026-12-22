@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Quiz</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .quiz-card h3 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .option {
+            display: block;
+            background: #f3f4ff;
+            padding: 13px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            background: #e0e4ff;
+        }
+
+        .option input {
+            margin-right: 10px;
+            accent-color: #764ba2;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ee5253;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>📝 Online Quiz</h1>
+        <p>Test Your Knowledge and Challenge Yourself!</p>
+    </div>
+
+    <form method="POST">
+
+        {% for q in questions %}
+
+        {% set question_index = loop.index0 %}
+
+        <div class="quiz-card">
+
+            <h3>{{ loop.index }}. {{ q.question }}</h3>
+
+            {% for option in q.options %}
+
+            <label class="option">
+                <input
+                    type="radio"
+                    name="q{{ question_index }}"
+                    value="{{ option }}"
+                    required>
+                {{ option }}
+            </label>
+
+            {% endfor %}
+
+        </div>
+
+        {% endfor %}
+
+        <button type="submit">Submit Quiz 🚀</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
